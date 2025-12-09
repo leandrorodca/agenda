@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pesquisa em Tabela JS Puro</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        #campoBusca {
+            padding: 10px;
+            width: 300px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        /* Classe usada para esconder linhas que não batem com a pesquisa */
+        .escondido {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Pesquisar Dados da Tabela</h2>
+
+    <input type="text" id="campoBusca" placeholder="Digite para pesquisar na tabela...">
+
+    <table id="tabelaDados">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Cidade</th>
+                <th>Cargo</th>
+            </tr>
+        </thead>
+        <!-- O corpo da tabela (tbody) é onde a pesquisa vai atuar -->
+        <tbody>
+            <tr>
+                <td>João Silva</td>
+                <td>São Paulo</td>
+                <td>Desenvolvedor</td>
+            </tr>
+            <tr>
+                <td>Maria Santos</td>
+                <td>Rio de Janeiro</td>
+                <td>Gerente de Projetos</td>
+            </tr>
+            <tr>
+                <td>Pedro Souza</td>
+                <td>Belo Horizonte</td>
+                <td>Designer</td>
+            </tr>
+            <tr>
+                <td>Ana Paula</td>
+                <td>São Paulo</td>
+                <td>Analista de Marketing</td>
+            </tr>
+             <tr>
+                <td>Carlos Oliveira</td>
+                <td>Curitiba</td>
+                <td>Desenvolvedor</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        // 1. Seleciona os elementos necessários
+        const campoBusca = document.getElementById('campoBusca');
+        const tabela = document.getElementById('tabelaDados');
+        // Pega todas as linhas do corpo da tabela
+        const linhas = tabela.getElementsByTagName('tr');
+
+        // 2. Adiciona um "ouvinte" de evento ao campo de busca
+        campoBusca.addEventListener('keyup', function() {
+            // Pega o valor digitado e converte para minúsculo para facilitar a comparação
+            const filtro = campoBusca.value.toLowerCase();
+
+            // 3. Itera sobre todas as linhas da tabela (começa em 1 para pular o thead se necessário, mas neste exemplo linhas já pega só o tbody)
+            // Se o seu thead estiver dentro do getElementsByTagName('tr'), comece em i=1.
+            // Aqui vamos iterar sobre todas as linhas do tbody:
+            for (let i = 0; i < linhas.length; i++) {
+                let linhaVisivel = false;
+                // Pega todas as células (td) da linha atual
+                const celulas = linhas[i].getElementsByTagName('td');
+
+                // 4. Itera sobre as células da linha
+                for (let j = 0; j < celulas.length; j++) {
+                    const textoCelula = celulas[j].textContent || celulas[j].innerText; // Pega o texto da célula
+
+                    // 5. Verifica se o texto da célula inclui o termo de busca
+                    if (textoCelula.toLowerCase().indexOf(filtro) > -1) {
+                        linhaVisivel = true;
+                        // Se encontrou em uma célula, não precisa verificar as outras da mesma linha
+                        break;
+                    }
+                }
+
+                // 6. Mostra ou esconde a linha com base no resultado
+                if (linhaVisivel) {
+                    linhas[i].classList.remove('escondido');
+                } else {
+                    linhas[i].classList.add('escondido');
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

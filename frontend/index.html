@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contatos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Agenda de Contatos</h1>
+
+        <form id="contactForm">
+            <input type="hidden" id="contactId" value="">
+            <div>
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" placeholder="Nome completo" required>
+            </div>
+            <div>
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" placeholder="Digite apenas números com DD" required>
+            </div>
+            <div>
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" placeholder="nome@email.com" required>
+            </div>
+            <button type="submit" id="submitButton">Salvar Contato</button>
+            <button type="button" id="cancelButton" style="display:none;">Cancelar Edição</button>
+        </form>
+        <div class="contatos">
+            <h2>Lista de Contatos</h2>
+            <input type="text" id="campoBusca" placeholder="Digite para pesquisar na tabela...">
+        </div>
+        
+        
+        <table id="contactTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>E-mail</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="contactList">
+                <!-- Contatos serão inseridos aqui via JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

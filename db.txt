@@ -1,0 +1,18 @@
+-- 1. Criar o banco de dados
+CREATE DATABASE IF NOT EXISTS CONTATOS;
+
+-- 2. Usar o banco de dados recém-criado
+USE CONTATOS;
+
+-- 3. Criar a tabela 'contato'
+CREATE TABLE IF NOT EXISTS contato (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(100) NOT NULL
+);
+
+-- Opcional: Inserir alguns dados de exemplo para teste
+INSERT INTO contato (nome, telefone, email) VALUES
+('João Silva', '(11) 98765-4321', 'joao@exemplo.com'),
+('Maria Souza', '(21) 91234-5678', 'maria@exemplo.com');

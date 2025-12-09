@@ -1,0 +1,109 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e1f1e8;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+form div {
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"], input[type="email"] {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+.edit-btn { background-color: #ffc107; }
+.edit-btn:hover { background-color: #e0a800; }
+.delete-btn { background-color: #dc3545; }
+.delete-btn:hover { background-color: #c82333; }
+
+
+table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        #campoBusca {
+            padding: 10px;
+            width:50%;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        /* Classe usada para esconder linhas que não batem com a pesquisa */
+        .escondido {
+            display: none;
+        }
+
+.contatos{
+     /* Define a div como um container flexível */
+        display: flex;
+
+        /* Alinha os itens verticalmente ao centro */
+        align-items: center;
+
+        /* Adiciona um espaço entre os elementos filhos.
+           Esta é a maneira mais limpa de gerenciar o espaçamento. */
+        gap: 20px; /* Você pode ajustar 20px para o espaçamento desejado */
+
+        /* Adiciona um pouco de margem externa para não grudar na borda da página, se necessário */
+        margin-bottom: 15px;
+        justify-content: space-between;
+}

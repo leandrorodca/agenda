@@ -1,0 +1,7 @@
+crie o banco de dados mysql, códigos no arquivo db.txt
+
+entre na pasta backend pelo prompt e digite npm install para instalar as dependências
+
+para rodar o backend backend> npm run start
+
+para rodar o frontend, clique no go live e acesse localhost:5500, clique na pasta frontend
